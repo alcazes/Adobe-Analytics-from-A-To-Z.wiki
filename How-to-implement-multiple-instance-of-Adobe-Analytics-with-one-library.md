@@ -70,7 +70,7 @@ s2.usePlugins=true
 function s2_doPlugins(s) {
 	/* Set custom code that will be ran on each s.t() and s.tl() */
 	//Capture Marketing Cloud Visitor ID details
-	s.prop1 = s.eVar1 = (typeof(Visitor) != "undefined" ? "VisitorAPI Present" : "VisitorAPI Missing");
+	s2.prop1 = s2.eVar1 = (typeof(Visitor) != "undefined" ? "VisitorAPI Present" : "VisitorAPI Missing");
 }
 s2.doPlugins=s2_doPlugins 
 /* doPlugins END */
