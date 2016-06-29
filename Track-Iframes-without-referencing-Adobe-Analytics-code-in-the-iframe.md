@@ -71,6 +71,6 @@ To track an iframe without referencing Adobe Analytics code in the iframe, use p
 More details about [postMessage](http://blog.teamtreehouse.com/cross-domain-messaging-with-postmessage)
 
 > Note about DTM:
-> It is possible to create an event rule in DTM based on custom and looking for event "message"
-> This is not working for the moment and will return an error in the console
-> This has been reported to DTM engineering team and waiting for update
+> It is possible to create an event rule in DTM based on custom and looking for event "message".
+> This is not working for the moment and will return an error in the console.
+> This has been reported to DTM engineering team and waiting for update.
