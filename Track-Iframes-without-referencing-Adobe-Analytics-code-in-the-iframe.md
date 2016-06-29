@@ -2,7 +2,7 @@ To track an iframe without referencing Adobe Analytics code in the iframe, use p
 
 # Parent code
 
-````
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +48,7 @@ To track an iframe without referencing Adobe Analytics code in the iframe, use p
 
 # Iframe
 
-````
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
