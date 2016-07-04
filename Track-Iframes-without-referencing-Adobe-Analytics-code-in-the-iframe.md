@@ -82,13 +82,11 @@ A possible solution would be to load the following code via a page load rule:
 ````javascript
 	function listenMessage(e) {
 		if(e.data == "Iframe is loaded"){
-			alert(e.data);
 			/*Place Adobe Analytics Code*/
 			_satellite.track("AAPageViewCall");
 		}
 		
 		if(e.data == "Iframe button clicked"){
-			alert("The button was clicked with data " + e.data + " from: " + e.origin);
 			/*Place Adobe Analytics Code*/
 			_satellite.track("AACustomCall");
 		}
