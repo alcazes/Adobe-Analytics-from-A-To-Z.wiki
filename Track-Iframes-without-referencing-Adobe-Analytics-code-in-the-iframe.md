@@ -70,7 +70,38 @@ To track an iframe without referencing Adobe Analytics code in the iframe, use p
 ````
 More details about [postMessage](http://blog.teamtreehouse.com/cross-domain-messaging-with-postmessage)
 
+# What about DTM?
+
 > Note about DTM:
 > It is possible to create an event rule in DTM based on custom and looking for event "message".
-> This is not working for the moment and will return an error in the console.
-> This has been reported to DTM engineering team and waiting for update.
+> DTM engineers confirmed that it is not possible at the moment.When matching the selector of a rule we are using `document.querySelector`, and `document.querySelector('window')` will return nothing.
+
+## Possible solution
+
+A possible solution would be to load the following code via a page load rule:
+````javascript
+	function listenMessage(e) {
+		if(e.data == "Iframe is loaded"){
+			alert(e.data);
+			/*Place Adobe Analytics Code*/
+			_satellite.track("AAPageViewCall");
+		}
+		
+		if(e.data == "Iframe button clicked"){
+			alert("The button was clicked with data " + e.data + " from: " + e.origin);
+			/*Place Adobe Analytics Code*/
+			_satellite.track("AACustomCall");
+		}
+	}
+
+	if (window.addEventListener) {
+		window.addEventListener("message", listenMessage, false);
+	} else {
+		window.attachEvent("onmessage", listenMessage);
+	}
+````
+
+Notice that in the code above we have referenced: _satellite.track("AAPageViewCall"); and _satellite.track("AACustomCall"); .
+This means that we will create:
+* one direct call rule to send a pageview image request
+* one direct call rule to send a custom link image request
