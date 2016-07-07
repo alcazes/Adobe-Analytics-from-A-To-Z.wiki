@@ -107,3 +107,84 @@ For Visitor Identification the following [5 types](https://marketing.adobe.com/r
 |4|fid (fallback cookie on H.25.3 or newer, or AppMeasurement for JavaScript)| 	4 |	Visitor's browser accepts cookies (first-party).|
 |5|HTTP Mobile Subscriber header |	2 |	Device is recognized as a mobile device.|
 |6|IP Address, User Agent, Gateway IP Address| 	1 |	Visitor's browser does not accept cookies. |
+
+## Check the timestamp status of your report suite
+
+Each report suite in Adobe Analytics can have one of these 3 timestamp settings:
+
+* Timestamp required : the report suite will only accept hits that have a manual timestamp send with the hits
+* Timestamp not allowed: the report suite will only accept hits that do not have any manual timestamp in the hits. If a manual timestamp is present the hit will be filtered out from reporting
+* Timestamp optional: both manually timestamped hits and non-timestamped hits will be accepted.
+
+To check your report suite settings got to *Admin > Report Suites > Edit Settings > General > Timestamp Configuration*
+
+> At present it is necessary to be really careful with timestamp optional as explained [here](https://marketing.adobe.com/resources/help/en_US/sc/implement/timestamps-overview.html)
+
+ ## Sequential data requirements and HTTP 1.1
+
+This official doc for:
+* [Sequential Data requirements](https://marketing.adobe.com/developer/documentation/data-insertion/c-sequential-data)
+* [HTTP 1.1](https://marketing.adobe.com/developer/documentation/data-insertion/c-http-1-1)
+
+## XML encoding and Supported XML tags
+
+* XML encoding
+
+XML data sent to the data insertion API must be in UTF-8 and the special XML characters need to be replaced with entities: 
+[Some examples](https://marketing.adobe.com/developer/documentation/data-insertion/x-encoding)
+
+* You can find all supported XML tags [here](https://marketing.adobe.com/developer/documentation/data-insertion/r-supported-tags)
+
+## curl example
+
+* HTTP 1.0
+
+````
+curl -X POST -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/534.30 (KHTML, like Gecko) Chrome/12.0.742.112 Safari/534.30" -H "Content-Type: text/xml" --http1.0 -v -d @event.xml http://alexis.d1.sc.omtrdc.net/b/ss//6
+````
+* HTTP 1.1
+
+````
+curl -X POST -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_6_8) AppleWebKit/534.30 (KHTML, like Gecko) Chrome/12.0.742.112 Safari/534.30" -H "Content-Type: text/xml" --http1.1 -v -d @event.xml http://alexis.d1.sc.omtrdc.net/b/ss//6
+````
+
+* Event.xml file
+````
+<?xml version=1.0 encoding=UTF-8?>
+<request>
+	<sc_xml_ver>1.0</sc_xml_ver>
+	<events>event5</events>
+	<pageURL>testVideo.html</pageURL>
+	<pageName>Video CURL</pageName>
+	<visitorID>videoUSERID1</visitorID>
+	<contextData>
+		<a>
+			<contentType>Video API</contentType>
+			<media>
+				<channel></channel>
+				<name>VIDEO API</name>
+				<playerName>VIDEO API Player</playerName>
+				<length>96.711111</length>
+				<timePlayed>23</timePlayed>
+				<segmentNum>4</segmentNum>
+				<segment>M:75-100-API</segment>
+				<segmentView>true</segmentView>
+				<complete>true</complete>
+			</media>
+		</a>
+	</contextData>
+	<linkType>m_i</linkType>
+	<timestamp>1432642867</timestamp> >
+	<reportSuiteID>lscsalexisandrdoidvideotest</reportSuiteID>
+</request>
+````
+
+> Notes:
+* Always specify a valid User-Agent. never use the default one of CURL
+* Always specify a pageName and pageURL
+* Checkthe timestamp settings of report suite
+* Check which Visitor ID needs to be used
+
+Check the following [documentation](https://marketing.adobe.com/developer/documentation/data-insertion/r-post-response-codes) for POST response codes
+
+
