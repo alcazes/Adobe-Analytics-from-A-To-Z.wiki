@@ -39,7 +39,7 @@ Added var g that will contain index of # to delimit fragment
 
 # Use example
 
-Example URL: [http://localhost/Test%20Visitor%20ID/Double%20Visitor%20ID%20services/Double%20Visitor%20ID%20services.html?test=123&test2=asd#a=b;r=c]
+Example URL: http://localhost/Test%20Visitor%20ID/Double%20Visitor%20ID%20services/Double%20Visitor%20ID%20services.html?test=123&test2=asd#a=b;r=c
  
 **//Check if query param test2 exist outside fragment**
 
