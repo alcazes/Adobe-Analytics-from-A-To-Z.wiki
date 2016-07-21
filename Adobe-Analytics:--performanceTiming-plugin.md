@@ -272,4 +272,19 @@ s.rfe=new Function("",""
 # Warnings :
 * The content on the list var can contain a lot of data:
   * Make sure that you have implemented Latest VisitorID services and AppMeasurement so the image request is sent via POST if it is too long
-  * You can quickly run into the issue where there are too many uniques values being sent to the list var. You will therefore meet unique exceeded. It is therefore required to enable the list var tracking for only 1- 2 days at a time. 
+  * You can quickly run into the issue where there are too many uniques values being sent to the list var. You will therefore meet unique exceeded. It is therefore required to enable the list var tracking for only 1- 2 days at a time.
+* It is possible that you can see a much higher number for some of the events in the event_list:
+this is due to the following code in the plugin: 
+````javascript
+s.performanceCheck = new Function("a", "b", "
+		if (a >= 0 && b >= 0) {
+			if ((a - b) < 60000 && ((a - b) >= 0)) {
+				return ((a - b) / 1000).toFixed(2);
+			} else {
+				return 600;
+			}
+		}
+");
+````
+
+>Notice 600. if the differences of calculation is more than 60000 miliseconds or less than 0 then the value of the event will be 600 when send to Adobe Analytics
