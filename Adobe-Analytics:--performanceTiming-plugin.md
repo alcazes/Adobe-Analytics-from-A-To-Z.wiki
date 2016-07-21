@@ -19,6 +19,8 @@ So by default the implementation needs 10 events that will capture the following
 |9 |Total Page Load Time| loadEventEnd - navigationStart|
 |10 |Performance Instances| Counter|
 
+![performanceTiming](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/performanceTiming.png)
+
 **This would be the overall performance of the webpage.**
 
 So to use it successfully you need to reference this in AppMeasurement.js (if you choose these events) :
