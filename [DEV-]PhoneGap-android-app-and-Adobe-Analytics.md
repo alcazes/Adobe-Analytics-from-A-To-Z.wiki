@@ -1,0 +1,147 @@
+#Requirements
+
+##Install PhoneGap
+
+You can find the steps to install PhoneGap [here](http://docs.phonegap.com/getting-started/1-install-phonegap/cli/)
+
+###Prerequisites
+
+You will have to install the following prior installing PhoneGap:
+* [node.js](https://nodejs.org/en/)
+* [git](https://git-scm.com/)
+
+Once you installed both of them make sure to run in command prompt: 
+````
+git
+````
+You should obtain the following output if it installed successfully:
+````
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation.  All rights reserved.
+
+C:\Users\acazes>git
+usage: git [--version] [--help] [-C <path>] [-c name=value]
+           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]
+           [-p|--paginate|--no-pager] [--no-replace-objects] [--bare]
+           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]
+           <command> [<args>]
+
+The most commonly used git commands are:
+   add        Add file contents to the index
+   bisect     Find by binary search the change that introduced a bug
+   branch     List, create, or delete branches
+   checkout   Checkout a branch or paths to the working tree
+   clone      Clone a repository into a new directory
+   commit     Record changes to the repository
+   diff       Show changes between commits, commit and working tree, etc
+   fetch      Download objects and refs from another repository
+   grep       Print lines matching a pattern
+   init       Create an empty Git repository or reinitialize an existing one
+   log        Show commit logs
+   merge      Join two or more development histories together
+   mv         Move or rename a file, a directory, or a symlink
+   pull       Fetch from and integrate with another repository or a local branch
+
+   push       Update remote refs along with associated objects
+   rebase     Forward-port local commits to the updated upstream head
+   reset      Reset current HEAD to the specified state
+   rm         Remove files from the working tree and from the index
+   show       Show various types of objects
+   status     Show the working tree status
+   tag        Create, list, delete or verify a tag object signed with GPG
+
+'git help -a' and 'git help -g' lists available subcommands and some
+concept guides. See 'git help <command>' or 'git help <concept>'
+to read about a specific subcommand or concept.
+````
+
+###Install the PhoneGap CLI via npm with the following command from the Command Prompt (Win).
+
+````
+npm install -g phonegap@latest
+````
+
+###Test to ensure the PhoneGap CLI is properly installed by typing phonegap on the command line. You should see the following help text output displayed:
+
+````
+Microsoft Windows [Version 6.1.7601]
+Copyright (c) 2009 Microsoft Corporation.  All rights reserved.
+
+C:\Users\acazes>phonegap
+(node:4932) fs: re-evaluating native module sources is not supported. If you are
+ using the graceful-fs module, please update it to a more recent version.
+
+Usage: phonegap [options] [commands]
+
+Description:
+
+  PhoneGap command-line tool.
+
+Commands:
+
+  help [command]       output usage information
+  create <path>        create a phonegap project
+  build <platforms>    build the project for a specific platform
+  install <platforms>  install the project on for a specific platform
+  run <platforms>      build and install the project for a specific platform
+  platform [command]   update a platform version
+  plugin [command]     add, remove, and list plugins
+  template [command]   list available app templates
+  info                 display information about the project
+  serve                serve a phonegap project
+  version              output version number
+  push                 send test push notification
+  analytics            turn analytics on or off, or view current status
+
+Additional Commands:
+
+  local [command]      development on local system
+  remote [command]     development in cloud with phonegap/build
+  prepare <platforms>  copies www/ into platform project before compiling
+  compile <platforms>  compiles platform project without preparing it
+  emulate <platforms>  runs the project with the flag --emulator
+  cordova              execute of any cordova command
+
+Options:
+
+  -d, --verbose        allow verbose output
+  -v, --version        output version number
+  -h, --help           output usage information
+  --no-update-notifier disable update notifier, to opt-out of update-notifier
+                       change the 'optOut' property to 'true' in
+                       ~/.config/configstore/update-notifier-phonegap.yml
+
+Examples:
+
+  $ phonegap help create
+  $ phonegap create path/to/my-app
+  $ cd my-app/
+  $ phonegap run ios
+  $ phonegap analytics on
+````
+
+##Install Android Studio
+
+You can find Android Studio installer [here](https://developer.android.com/studio/index.html)
+
+### Download and install Android 4.4.2 (API 19) or above from Android SDK Manager
+
+PhoneGap Minimum requirement is Android 4.4.2 (API 19). Go to Anroid SDK Manager from Android Studio and download and install it or the version above.
+
+## Make sure System Variables are in proper setting
+
+###Create System Variable ANDROID_HOME
+
+1. Click on Window Start button
+2. Right Click on Computer and select properties
+3. The select "Advanced System Settings"
+4. Under Advanced tab select "Environment Variables"
+5. Under System Variables click on new
+6. Enter the following details:
+  * Name: ANDROID_HOME
+  * Variable Value: C:\Users\[Your Username]\AppData\Local\Android\sdk 
+    * Make sure to change [Your Username] to your username
+
+###Edit path System Variables
+
+* 
