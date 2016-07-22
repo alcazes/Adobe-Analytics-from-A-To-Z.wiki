@@ -128,6 +128,11 @@ You can find Android Studio installer [here](https://developer.android.com/studi
 
 PhoneGap Minimum requirement is Android 4.4.2 (API 19). Go to Anroid SDK Manager from Android Studio and download and install it or the version above.
 
+## Download and Install Java JDK
+
+Make sure to download the [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+Once downloaded, install it.
+
 ## Make sure System Variables are in proper setting
 
 ###Create System Variable ANDROID_HOME
@@ -142,6 +147,42 @@ PhoneGap Minimum requirement is Android 4.4.2 (API 19). Go to Anroid SDK Manager
   * Variable Value: C:\Users\[Your Username]\AppData\Local\Android\sdk 
     * Make sure to change [Your Username] to your username
 
+###Create System Variables JAVA_HOME
+
+1. Follow steps 1 to 6 from "Create System Variable ANDROID_HOME"
+2. Details for JAVA_HOME
+* Name: JAVA_HOME
+* Variable Value: C:\Program Files\Java\jdk1.8.0_92
+  * Note that your version of JDK install might be different so change version as needed
+
 ###Edit path System Variables
 
-* 
+1. Follow Steps 1 to 4 under "Create System Variable ANDROID_HOME"
+2. Find Path under System Variables and click on edit
+3. Add to path ";%ANDROID_HOME%\platform-tools"
+4. Add to path ";%ANDROID_HOME%\tools"
+5. Add to path ";%JAVA_HOME%\bin"
+6. Save
+
+# Create PhoneGap App
+1. Open a command prompt
+2. Navigate to the folder in which you want to create your phonegap app
+2. Use the following command
+````
+phonegap create myandroid com.my.android My_Android_Apps
+````
+3. Now go to the location where you created your PhoneGap App and you should see a folder "myandroid"
+4. In the command prompt navigate into folder "myandroid"
+5. in the command prompt enter
+````
+phonegap create myandroid com.my.android My_Android_Apps
+````
+6. You should see additional files and folders under plugins folder in myandroid folder
+
+#Add PhoneGap to Android Studio project
+
+1. In Android Studio on the "Welcome to Android Studio"screen click on "Import Project (Eclipse ADT,Gradle,etc.)" 
+2. In the new screen locate where you have create myandroid folder and select myandroid folder and press OK
+3. In next step select "Create project from existing sources" and click on next
+4. in the next steps edit the settings if you want different location etc...
+
