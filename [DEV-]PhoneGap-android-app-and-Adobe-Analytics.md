@@ -165,19 +165,28 @@ Once downloaded, install it.
 6. Save
 
 # Create PhoneGap App
-1. Open a command prompt
-2. Navigate to the folder in which you want to create your phonegap app
-2. Use the following command
+1.] Open a command prompt
+
+2.] Navigate to the folder in which you want to create your phonegap app
+
+3.] Use the following command
 ````
 phonegap create myandroid com.my.android My_Android_Apps
 ````
-3. Now go to the location where you created your PhoneGap App and you should see a folder "myandroid"
-4. In the command prompt navigate into folder "myandroid"
-5. in the command prompt enter
+4.] Now go to the location where you created your PhoneGap App and you should see a folder "myandroid"
+
+5.] In the command prompt navigate into folder "myandroid"
+
+6.] in the command prompt enter
 ````
-phonegap create myandroid com.my.android My_Android_Apps
+phonegap platform add android
 ````
-6. You should see additional files and folders under plugins folder in myandroid folder
+7.] You should see additional files and folders under plugins folder in myandroid folder
+
+8.] Add Adobe Analytics plugin using this command
+````
+phonegap plugin add adobe-mobile-services
+````
 
 #Add PhoneGap to Android Studio project
 
