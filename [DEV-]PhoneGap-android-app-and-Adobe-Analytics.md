@@ -164,6 +164,19 @@ Once downloaded, install it.
 5. Add to path ";%JAVA_HOME%\bin"
 6. Save
 
+## Download files from Adobe Mobile Services
+
+1.] Connect to Adobe Mobile Services using same credentials as for Adobe Analytics or Accessing it via Adobe Marketing Cloud
+
+2.] If you have not created an app, [create one](https://marketing.adobe.com/resources/help/en_US/mobile/t_new_app.html)
+
+3.] Select your app and go to "Manage App Settings"
+
+4.] Configure the app correctly
+
+5.] Go at the bottom and download the following and extract the files to a folder to reuse later on
+![Adobe Mobile Services files](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/AMSFiles.png)
+
 # Create PhoneGap App
 1.] Open a command prompt
 
@@ -301,3 +314,6 @@ Example: Calls can be made by making calls to the ADB Helper in the javascript f
 
 10.] Now simply test on a Devices and you should see ADB data being sent
 ![logs](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/Logs.png)
+
+# Simply using PhoneGap CLI
+
