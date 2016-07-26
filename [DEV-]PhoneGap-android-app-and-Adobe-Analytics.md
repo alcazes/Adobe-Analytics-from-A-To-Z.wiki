@@ -171,27 +171,30 @@ Once downloaded, install it.
 
 3.] Use the following command
 ````
-phonegap create myandroid com.my.android My_Android_Apps
+phonegap create ProjectPath PackageName ProjectName
 ````
-4.] Now go to the location where you created your PhoneGap App and you should see a folder "myandroid"
+For example:
+````
+phonegap create myandroid2 com.my.android2 My_Android_Apps2
+````
+4.] Now go to the location where you created your PhoneGap App and you should see your folder name that will correspond to ProjectPath: i.e "myandroid2"
 
-5.] In the command prompt navigate into folder "myandroid"
+5.] In the command prompt navigate into your phonegap app folder
+````
+cd myandroid2
+````
 
 6.] in the command prompt enter
 ````
-phonegap platform add android
+phonegap build android
 ````
-7.] You should see additional files and folders under plugins folder in myandroid folder
+7.] You should see additional files and folders under plugins folder in your phonegap folder
 
-8.] Add Adobe Analytics plugin using this command
-````
-phonegap plugin add adobe-mobile-services
-````
 
 #Add PhoneGap to Android Studio project
 
 1. In Android Studio on the "Welcome to Android Studio"screen click on "Import Project (Eclipse ADT,Gradle,etc.)" 
-2. In the new screen locate where you have create myandroid folder and select myandroid folder and press OK
+2. In the new screen locate where you have create myandroid folder and select myandroid/ folder and press OK
 3. In next step select "Create project from existing sources" and click on next
 4. in the next steps edit the settings if you want different location etc...
 
