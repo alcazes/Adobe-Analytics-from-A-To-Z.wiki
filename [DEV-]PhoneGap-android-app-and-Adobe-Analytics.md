@@ -193,8 +193,76 @@ phonegap build android
 
 #Add PhoneGap to Android Studio project
 
-1. In Android Studio on the "Welcome to Android Studio"screen click on "Import Project (Eclipse ADT,Gradle,etc.)" 
-2. In the new screen locate where you have create myandroid folder and select myandroid/ folder and press OK
-3. In next step select "Create project from existing sources" and click on next
-4. in the next steps edit the settings if you want different location etc...
+1.] In Android Studio on the "Welcome to Android Studio"screen click on "Import Project (Eclipse ADT,Gradle,etc.)" 
 
+2.] In the new screen locate where you have create your phonegap android app folder and select [YOUR PHONEGAP APP FOLDER]/platform/android folder and press OK
+
+* If a popup is displayed to upgrade the version of Gradle, do so.
+* If this error displayed, click on link in red rectangle
+
+3.] Wait that gradle build is completed
+
+4.] Put the files downloaded earlier in the correct location
+
+* ADB_Helper.js: place it under android/android/assets/www
+* ADBMobileConfig.json: place it under android/android/assets
+* ADBMobile_PhoneGap.java: place it under android/android/src/[PackageName]
+* adobeMobileLibrary-4.x.x.jar: place it under android/android/src
+
+5.] Add adobeMobileLibrary-4.x.x.jar as lib
+
+* Click right on adobeMobileLibrary-4.x.x.jar and select "Add as Library"
+
+5.] Update config.xml
+
+* Go to android/android/res/xml/config.xml
+* Add the following to the file:
+````
+<feature name="ADBMobile_PhoneGap">
+	<param name="android-package" onload="true" value="[Packagename].ADBMobile_PhoneGap" />
+	<param name="onload" value="true" />
+</feature>
+````
+
+Example:
+````
+<feature name="ADBMobile_PhoneGap">
+	<param name="android-package" onload="true" value="com.my.androidapp1.ADBMobile_PhoneGap" />
+	<param name="onload" value="true" />
+</feature>
+````
+
+6.] Update MainActivity.java with the following to enable lifecycle tracking
+
+* Update onCreate
+````
+@Override
+public void onCreate(Bundle savedInstanceState)
+{
+	super.onCreate(savedInstanceState);
+	//Enable Adobe Mobile Services debugging
+	com.adobe.mobile.Config.setDebugLogging(true);
+	//Enable Adobe mobile Services lifecycle tracking
+	com.adobe.mobile.Config.setContext(this.getApplicationContext());
+	// Set by <content src="index.html" /> in config.xml
+	loadUrl(launchUrl);
+}
+````
+* Update onResume
+````
+@Override
+public void onResume(){
+	super.onResume();
+	//Adobe Mobile Services lifecycle tracking
+	com.adobe.mobile.Config.collectLifecycleData();
+}
+````
+* Update onPause
+````
+@Override
+public void onPause(){
+	super.onPause();
+	//Adobe Mobile Services lifecycle tracking
+	com.adobe.mobile.Config.pauseCollectingLifecycleData();
+}
+````
