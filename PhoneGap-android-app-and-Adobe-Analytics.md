@@ -1,3 +1,5 @@
+> There is another method to add Adobe Mobile Services but it is not documented here for the moment, maybe in near future
+
 #Requirements
 
 ##Install PhoneGap
