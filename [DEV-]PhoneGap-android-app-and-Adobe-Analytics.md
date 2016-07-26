@@ -188,7 +188,7 @@ cd myandroid2
 ````
 phonegap build android
 ````
-7.] You should see additional files and folders under plugins folder in your phonegap folder
+7.] You should see additional files and folders under plugins and platform folder in your phonegap folder
 
 
 #Add PhoneGap to Android Studio project
