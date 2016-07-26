@@ -266,3 +266,25 @@ public void onPause(){
 	com.adobe.mobile.Config.pauseCollectingLifecycleData();
 }
 ````
+
+7.] Update index.html with the reference of ADB_Helper.js
+
+* Go to android/android/assets/www/index.html
+* Add the following reference:
+````
+<script type="text/javascript" charset="utf-8" src="ADB_Helper.js"></script>
+````
+
+8.] You can now call ADB Helper functions to send data to Adobe Analytics
+
+Example: Calls can be made by making calls to the ADB Helper in the javascript files. For example, add the following line of code to the onDeviceReady function in the index.js file:
+* Go to android/android/assets/www/js/index.js
+* Add ADB.trackState("PhoneGap App ready 1",null); to onDeviceReady 
+````
+ onDeviceReady: function() {
+        app.receivedEvent('deviceready');
+        ADB.trackState("PhoneGap App ready 1",null);
+    },
+````
+
+9.] Now simply test on a Devices and you should see ADB data being sent
