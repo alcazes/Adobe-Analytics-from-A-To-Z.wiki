@@ -168,6 +168,7 @@ Once downloaded, install it.
 1.] Open a command prompt
 
 2.] Navigate to the folder in which you want to create your phonegap app
+![navigate folder1](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/navigateFolder1.png)
 
 3.] Use the following command
 ````
@@ -178,6 +179,7 @@ For example:
 phonegap create myandroid2 com.my.android2 My_Android_Apps2
 ````
 4.] Now go to the location where you created your PhoneGap App and you should see your folder name that will correspond to ProjectPath: i.e "myandroid2"
+![create phonegap app](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/createPhoneGapApp.png)
 
 5.] In the command prompt navigate into your phonegap app folder
 ````
@@ -189,16 +191,22 @@ cd myandroid2
 phonegap build android
 ````
 7.] You should see additional files and folders under plugins and platform folder in your phonegap folder
+![androidFiles](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/androidFiles.png)
 
 
 #Add PhoneGap to Android Studio project
 
 1.] In Android Studio on the "Welcome to Android Studio"screen click on "Import Project (Eclipse ADT,Gradle,etc.)" 
+![import phonegap project](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/importPhoneGapProject.png)
 
 2.] In the new screen locate where you have create your phonegap android app folder and select [YOUR PHONEGAP APP FOLDER]/platform/android folder and press OK
 
+![Android phonegap folder](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/androidPhoneGapFolder.png)
+
 * If a popup is displayed to upgrade the version of Gradle, do so.
+![gradle version](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/gradleVersion.png)
 * If this error displayed, click on link in red rectangle
+![fixGradle](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/fixGradle.png)
 
 3.] Wait that gradle build is completed
 
@@ -209,11 +217,14 @@ phonegap build android
 * ADBMobile_PhoneGap.java: place it under android/android/src/[PackageName]
 * adobeMobileLibrary-4.x.x.jar: place it under android/android/src
 
+![filestree](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/filesTree.png)
+
 5.] Add adobeMobileLibrary-4.x.x.jar as lib
 
 * Click right on adobeMobileLibrary-4.x.x.jar and select "Add as Library"
+![add as library](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/addAsLib.png)
 
-5.] Update config.xml
+6.] Update config.xml
 
 * Go to android/android/res/xml/config.xml
 * Add the following to the file:
@@ -232,7 +243,7 @@ Example:
 </feature>
 ````
 
-6.] Update MainActivity.java with the following to enable lifecycle tracking
+7.] Update MainActivity.java with the following to enable lifecycle tracking
 
 * Update onCreate
 ````
@@ -267,15 +278,16 @@ public void onPause(){
 }
 ````
 
-7.] Update index.html with the reference of ADB_Helper.js
+8.] Update index.html with the reference of ADB_Helper.js
 
 * Go to android/android/assets/www/index.html
 * Add the following reference:
 ````
 <script type="text/javascript" charset="utf-8" src="ADB_Helper.js"></script>
 ````
+![helper reference](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/helperReference.png)
 
-8.] You can now call ADB Helper functions to send data to Adobe Analytics
+9.] You can now call ADB Helper functions to send data to Adobe Analytics
 
 Example: Calls can be made by making calls to the ADB Helper in the javascript files. For example, add the following line of code to the onDeviceReady function in the index.js file:
 * Go to android/android/assets/www/js/index.js
@@ -287,4 +299,5 @@ Example: Calls can be made by making calls to the ADB Helper in the javascript f
     },
 ````
 
-9.] Now simply test on a Devices and you should see ADB data being sent
+10.] Now simply test on a Devices and you should see ADB data being sent
+![logs](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/phonegap/Logs.png)
