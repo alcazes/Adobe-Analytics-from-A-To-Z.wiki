@@ -317,3 +317,98 @@ Example: Calls can be made by making calls to the ADB Helper in the javascript f
 
 # Simply using PhoneGap CLI
 
+1.] Open a command prompt
+
+2.] Navigate to the folder in which you want to create your phonegap app
+
+3.] Use the following command
+````
+phonegap create ProjectPath PackageName ProjectName
+````
+
+4.]Open the folder that was created for the app in your file explorers
+
+5.] Navigate to [PojectName]/plugins
+
+6.] Create folder Adobe-Mobile-Services
+
+7.] Create the following set of folders and files in Adobe Mobile Services
+
+* Open folder Adobe-Mobile-Services and create folder config, open it and put in the file ADBMobileConfig.json
+* Open folder Adobe-Mobile-Services and create folder src, open it and put in the file adobeMobileLibrary-4.x.x.jar
+  * x correspond to version of the Android SDK that you have downloaded previously
+* Open folder Adobe-Mobile-Services and create folder src (if not created), open it and put in the file ADBMobile_PhoneGap.java
+* Open folder Adobe-Mobile-Services and create folder js, open it and put in the file ADB_Helper.js
+
+8.] Now open Adobe-Mobile-Services and at it source create plugin.xml and put the following:
+
+````
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
+           id="adobe-mobile-services"
+      version="4.8.1">
+	<name>Adobe Mobile Services</name>
+	<description>Adobe Mobile Services Plugin that connect Adobe Marketing Cloud products to Adobe Marketing Cloud Native SDK</description>
+
+	<js-module src="js/ADB_Helper.js" name="ADB">
+	    <clobbers target="ADB"/>
+	</js-module>
+
+	<!-- android -->
+	 <platform name="android">
+		 <config-file target="res/xml/config.xml" parent="/*">
+			 <feature name="ADBMobile_PhoneGap">
+				 <param name="android-package" value="[ProjectPath].ADBMobile_PhoneGap" onload="true" />
+				 <param name="onload" value="true" />
+			 </feature>
+		 </config-file>
+		 <config-file target="AndroidManifest.xml" parent="/manifest">
+			<uses-permission android:name="android.permission.INTERNET" />
+			<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+		 </config-file>
+		 <source-file src="src/ADBMobile_PhoneGap.java" target-dir="src/[ProjectPath]/" />
+		 <source-file src="config/ADBMobileConfig.json" target-dir="assets" />
+		 <source-file src="src/adobeMobileLibrary-x.x.x.jar" target-dir="libs" />
+	 </platform>
+</plugin>
+````
+
+Example:
+````
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<plugin xmlns="http://www.phonegap.com/ns/plugins/1.0"
+           id="adobe-mobile-services"
+      version="4.8.1">
+	<name>Adobe Mobile Services</name>
+	<description>Adobe Mobile Services Plugin that connect Adobe Marketing Cloud products to Adobe Marketing Cloud Native SDK</description>
+
+	<js-module src="js/ADB_Helper.js" name="ADB">
+	    <clobbers target="ADB"/>
+	</js-module>
+
+	<!-- android -->
+	 <platform name="android">
+		 <config-file target="res/xml/config.xml" parent="/*">
+			 <feature name="ADBMobile_PhoneGap">
+				 <param name="android-package" value="com.my.myandroidapp2.ADBMobile_PhoneGap" onload="true" />
+				 <param name="onload" value="true" />
+			 </feature>
+		 </config-file>
+		 <config-file target="AndroidManifest.xml" parent="/manifest">
+			<uses-permission android:name="android.permission.INTERNET" />
+			<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+		 </config-file>
+		 <source-file src="src/ADBMobile_PhoneGap.java" target-dir="src/com/my/myandroidapp2/" />
+		 <source-file src="config/ADBMobileConfig.json" target-dir="assets" />
+		 <source-file src="src/adobeMobileLibrary-4.11.0.jar" target-dir="libs" />
+	 </platform>
+</plugin>
+````
+
+9.] In the command prompt use
+````
+phonegap build android
+````
+
