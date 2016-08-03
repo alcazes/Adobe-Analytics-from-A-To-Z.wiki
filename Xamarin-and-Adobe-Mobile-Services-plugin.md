@@ -10,6 +10,7 @@
   * [Create android app](#create-android-app)
   * [Add Adobe Mobile Services code](#add-adobe-mobile-services-code)
   * [Update AndroidManifest.xml](#update-androidmanifestxml)
+  * [Test your app](#test-your-app)
 
 # Xamarin and ADBMobile plugin
 
