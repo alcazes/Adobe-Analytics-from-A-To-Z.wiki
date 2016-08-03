@@ -9,6 +9,7 @@
 * [Create your Xamarin app](#create-your-xamarin-app)
   * [Create android app](#create-android-app)
   * [Add Adobe Mobile Services code](#add-adobe-mobile-services-code)
+  * [Update AndroidManifest.xml](#update-androidmanifestxml)
 
 # Xamarin and ADBMobile plugin
 
@@ -18,7 +19,7 @@ The xamarin plugin is simply a wrapper around the SDK.  In order for a xamarin a
 
 ## ADBMobile plugin 4.4.2
 
-The current distribution of the xamarin plugin  includes version [4.4.2](https://github.com/Adobe-Marketing-Cloud/mobile-services/tree/master/sdks/Xamarin) of the SDK - methods up to that version have been exposed.  It is perfectly fine to put a newer version of the the SDK into your xamarin app (see below for steps), but the wrapper has not exposed any methods introduced after 4.4.2, and they therefore will not be callable. 
+The current distribution of the xamarin plugin  includes version [4.4.2](https://github.com/Adobe-Marketing-Cloud/mobile-services/tree/master/sdks/Xamarin) of the SDK - methods up to that version have been exposed.  It is perfectly fine to put a newer version of the the SDK into your xamarin app ([see below for steps](#generate-adbmobile-dll-with-latest-sdk)), but the wrapper has not exposed any methods introduced after 4.4.2, and they therefore will not be callable. 
 
 ## Adobe Mobile Services Link Acquisition Tracking
 
@@ -37,6 +38,8 @@ This means that the XAMARIN ADBMobile plugin 4.4.2 can only use Legacy Link Acqu
 **Solution:**
 
 Since there aren’t any methods that you need to call to get v3 of acquisition, we think it is possible to use this version of acquisition link in XAMARIN APP, if you update the SDK to the latest one and if you regenerate the dll with this new SDK.
+
+>A default referral receiver (com.adobe.mobile.ReferralReceiver) in the Android SDK was added in version 4.5.1 and above of the Adobe Mobile Services see [AndroidManifest.](#update-androidmanifestxml) : 
 
 # Install Xamarin
 
@@ -113,3 +116,122 @@ Wait that the new build finish
 5.] You should now see the dll referenced in your References
 
 ## Add Adobe Mobile Services code
+
+1.] Open File MainActivity.cs
+
+2.] Add the following code in OnCreate
+````c#
+//Adobe Mobile Services Start
+Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
+Config.SetContext(Application.Context); //Start lifecycle tracking
+Analytics.TrackState("XAMARIN MAIN",null); //
+//Adobe Mobile Services End
+````
+
+3.] Add OnResume
+
+````c#
+protected override void OnResume()
+{
+	base.OnResume();
+	//Adobe Mobile Services Start
+	Config.CollectLifecycleData(this); //Resume lifecycle tracking
+}
+````
+
+4.] Add OnPause
+
+````c#
+protected override void OnPause()
+{
+	base.OnPause();
+	//Adobe Mobile Services Start
+	Config.PauseCollectingLifecycleData(); //Pause lifecycle tracking
+	//Adobe Mobile Services End
+}
+````
+
+5.] Add using Com.Adobe.Mobile;
+
+6.] Final code
+````c#
+using System;
+using Android.App;
+using Android.Content;
+using Android.Runtime;
+using Android.Views;
+using Android.Widget;
+using Android.OS;
+using Com.Adobe.Mobile;
+
+namespace TestXamarin
+{
+    [Activity(Label = "TestXamarin", MainLauncher = true, Icon = "@drawable/icon")]
+    public class MainActivity : Activity
+    {
+        int count = 1;
+
+        protected override void OnCreate(Bundle bundle)
+        {
+            base.OnCreate(bundle);
+            //Adobe Mobile Services Start
+            Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
+            Config.SetContext(Application.Context); //Start lifecycle tracking
+            Analytics.TrackState("XAMARIN MAIN",null);
+            //Adobe Mobile Services End
+
+            // Set our view from the "main" layout resource
+            SetContentView(Resource.Layout.Main);
+
+            // Get our button from the layout resource,
+            // and attach an event to it
+            Button button = FindViewById<Button>(Resource.Id.MyButton);
+
+            button.Click += delegate { button.Text = string.Format("{0} clicks!", count++); Analytics.TrackAction("XAMARIN trackAction button",null); };
+        }
+
+        protected override void OnResume()
+        {
+            base.OnResume();
+            //Adobe Mobile Services Start
+            Config.CollectLifecycleData(this); //Resume lifecycle tracking
+        }
+
+        protected override void OnPause()
+        {
+            base.OnPause();
+            //Adobe Mobile Services Start
+            Config.PauseCollectingLifecycleData(); //Pause lifecycle tracking
+            //Adobe Mobile Services End
+        }
+    }
+}
+````
+
+## Update AndroidManifest.xml
+
+1.] Open AndroidManifest.xml
+
+2.] Add the following
+
+````xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<receiver android:name="com.adobe.mobile.ReferralReceiver" android:exported="true">
+	<intent-filter>
+		<action android:name="com.android.vending.INSTALL_REFERRER" />
+	</intent-filter>
+</receiver>
+````
+
+>NOTE: You might have to add additional code if you are using additional features like In app messaging
+
+## Test your app
+
+>These steps consider that you have an android device to test, otherwise use emulator
+
+1.]Plug in your Android device to your computer
+
+2.]Click on play icon, it should detect your android device automatically and install your app
+
+3.] Check the output logs and you should see Adobe Analytics image request being sent.
