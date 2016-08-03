@@ -262,3 +262,5 @@ namespace TestXamarin
 08-03 10:04:18.550 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Sent(ndh=1&ts=1470211458&ce=UTF-8&pev2=AMACTION%3AXAMARIN%20trackAction%20button&c.&a.&TimeSinceLaunch=61&OSVersion=Android%205.0.1&RunMode=Application&Resolution=1080x1920&action=XAMARIN%20trackAction%20button&DeviceName=GT-I9505&AppID=TestXamarin%201.0%20%281%29&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD0D2A08530B84A-60000303E00233D0)
 
 ````
+
+>NOTICE: If you have update the dll file correctly with the latest SDK, you should see that the latest SDK code version is used : Analytics - Setting base request URL(http://edinburghcc.sc.omtrdc.net/b/ss/ediccacazes.xamarin.app.test/0/**JAVA-4.11.1-AN**/s)
