@@ -235,3 +235,29 @@ namespace TestXamarin
 2.]Click on play icon, it should detect your android device automatically and install your app
 
 3.] Check the output logs and you should see Adobe Analytics image request being sent.
+
+````
+08-03 10:03:17.400 D/ADBMobile(26961): ADBMobile Debug : Config - Attempting to load config file from default location
+08-03 10:03:17.400 D/ADBMobile(26961): ADBMobile Debug : Marketing Cloud - Not configured locally.
+08-03 10:03:17.400 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Directory is empty (/data/data/TestXamarin.TestXamarin/cache/adbdownloadcache).
+08-03 10:03:17.400 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Directory is empty (/data/data/TestXamarin.TestXamarin/cache/adbdownloadcache).
+08-03 10:03:17.410 D/ADBMobile(26961): ADBMobile Debug : Analytics ID - Sending Analytics ID call(http://edinburghcc.sc.omtrdc.net/id)
+08-03 10:03:17.611 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Queued (ndh=1&ts=1470211397&ce=UTF-8&c.&a.&DeviceName=GT-I9505&OSVersion=Android%205.0.1&RunMode=Application&Resolution=1080x1920&AppID=TestXamarin%201.0%20%281%29&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pageName=XAMARIN%20MAIN&aid=2BD0D2A08530B84A-60000303E00233D0)
+08-03 10:03:17.641 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Directory is empty (/data/data/TestXamarin.TestXamarin/cache/adbdownloadcache).
+08-03 10:03:17.751 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Directory is empty (/data/data/TestXamarin.TestXamarin/cache/adbdownloadcache).
+08-03 10:03:17.751 D/ADBMobile(26961): ADBMobile Debug : Analytics - Setting base request URL(http://edinburghcc.sc.omtrdc.net/b/ss/ediccacazes.xamarin.app.test/0/JAVA-4.11.1-AN/s)
+08-03 10:03:17.811 D/ADBMobile(26961): ADBMobile Debug : Config - A callback has not been registered for Adobe events.
+08-03 10:03:17.811 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Queued (ndh=1&ts=1470211396&ce=UTF-8&pev2=ADBINTERNAL%3ALifecycle&c.&a.&RunMode=Application&HourOfDay=10&Resolution=1080x1920&MonthlyEngUserEvent=MonthlyEngUserEvent&InstallEvent=InstallEvent&DailyEngUserEvent=DailyEngUserEvent&InstallDate=8%2F3%2F2016&AppID=TestXamarin%201.0%20%281%29&OSVersion=Android%205.0.1&Launches=1&DeviceName=GT-I9505&DayOfWeek=4&LaunchEvent=LaunchEvent&internalaction=Lifecycle&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD0D2A08530B84A-60000303E00233D0)
+08-03 10:03:17.821 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Sent(ndh=1&ts=1470211397&ce=UTF-8&c.&a.&DeviceName=GT-I9505&OSVersion=Android%205.0.1&RunMode=Application&Resolution=1080x1920&AppID=TestXamarin%201.0%20%281%29&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pageName=XAMARIN%20MAIN&aid=2BD0D2A08530B84A-60000303E00233D0)
+08-03 10:03:17.841 D/ADBMobile(26961): ADBMobile Debug : Audience Manager - Your config file is not set up to use Audience Manager(missing audience manager server information)
+08-03 10:03:17.851 D/ADBMobile(26961): ADBMobile Debug : Analytics - Adjusting out of order hit timestamp(1470211396->1470211398)
+08-03 10:03:17.961 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Sent(ndh=1&ts=1470211398&ce=UTF-8&pev2=ADBINTERNAL%3ALifecycle&c.&a.&RunMode=Application&HourOfDay=10&Resolution=1080x1920&MonthlyEngUserEvent=MonthlyEngUserEvent&InstallEvent=InstallEvent&DailyEngUserEvent=DailyEngUserEvent&InstallDate=8%2F3%2F2016&AppID=TestXamarin%201.0%20%281%29&OSVersion=Android%205.0.1&Launches=1&DeviceName=GT-I9505&DayOfWeek=4&LaunchEvent=LaunchEvent&internalaction=Lifecycle&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD0D2A08530B84A-60000303E00233D0)
+08-03 10:03:18.221 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Caching successful (https://assets.adobedtm.com/b213090c5204bf94318f4ef0539a38b487d10368/scripts/satellite-578f4fb564746d29bc003251.json)
+08-03 10:03:18.231 D/ADBMobile(26961): ADBMobile Debug : Messages - Using remote definition for messages
+08-03 10:03:18.231 D/ADBMobile(26961): ADBMobile Debug : Cached Files - Caching successful (https://assets.adobedtm.com/b213090c5204bf94318f4ef0539a38b487d10368/scripts/satellite-578f4fb564746d2022002ca2.json)
+08-03 10:03:18.231 D/ADBMobile(26961): ADBMobile Debug : Config - Using remote definition for points of interest
+08-03 10:03:22.846 D/ADBMobile(26961): ADBMobile Debug : Analytics - Referrer timeout has expired without referrer data
+08-03 10:04:18.390 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Queued (ndh=1&ts=1470211458&ce=UTF-8&pev2=AMACTION%3AXAMARIN%20trackAction%20button&c.&a.&TimeSinceLaunch=61&OSVersion=Android%205.0.1&RunMode=Application&Resolution=1080x1920&action=XAMARIN%20trackAction%20button&DeviceName=GT-I9505&AppID=TestXamarin%201.0%20%281%29&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD0D2A08530B84A-60000303E00233D0)
+08-03 10:04:18.550 D/ADBMobile(26961): ADBMobile Debug : Analytics - Request Sent(ndh=1&ts=1470211458&ce=UTF-8&pev2=AMACTION%3AXAMARIN%20trackAction%20button&c.&a.&TimeSinceLaunch=61&OSVersion=Android%205.0.1&RunMode=Application&Resolution=1080x1920&action=XAMARIN%20trackAction%20button&DeviceName=GT-I9505&AppID=TestXamarin%201.0%20%281%29&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD0D2A08530B84A-60000303E00233D0)
+
+````
