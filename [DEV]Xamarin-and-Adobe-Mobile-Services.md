@@ -1,6 +1,6 @@
 * [Xamarin and ADBMobile plugin](#xamarin-and-adbmobile-plugin)
   * [How it works](#how-it-works)
-  * [ADBMobile plugin 4.4.2](adbmobile-plugin-4.4.2)
+  * [ADBMobile plugin 4.4.2](adbmobile-plugin-4\.4\.2)
 
 # Xamarin and ADBMobile plugin
 
