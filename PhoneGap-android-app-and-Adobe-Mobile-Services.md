@@ -1,5 +1,26 @@
 > There is another method to add Adobe Mobile Services but it is not documented here for the moment, maybe in near future
 
+
+* [Requirements](#requirements)
+  * [Install PhoneGap](#install-phonegap)
+    * [Prerequisites](#prerequisites)
+    * [Install the PhoneGap CLI via npm with the following command from the Command Prompt (Win).](#install-the-phonegap-cli-via-npm-with-the-following-command-from-the-command-prompt-win)
+    * [Test to ensure the PhoneGap CLI is properly installed by typing phonegap on the command line. You should see the following help text output displayed](#test-to-ensure-the-phonegap-cli-is-properly-installed-by-typing-phonegap-on-the-command-line-you-should-see-the-following-help-text-output-displayed)
+  * [Install Android Studio](#install-android-studio)
+    * [Download and install Android 4.4.2 (API 19) or above from Android SDK Manager](#download-and-install-android-442-api-19-or-above-from-android-sdk-manager)
+  * [Download and Install Java JDK](#download-and-install-java-jdk)
+  * [Make sure System Variables are in proper setting](#make-sure-system-variables-are-in-proper-setting)
+    * [Create System Variable ANDROID_HOME](#create-system-variable-android_home)
+    * [Create System Variables JAVA_HOME](#create-system-variables-java_home)
+    * [Edit path System Variables](#edit-path-system-variables)
+  * [Download files from Adobe Mobile Services](#download-files-from-adobe-mobile-services)
+* [Create PhoneGap App](#create-phonegap-app)
+* [Add PhoneGap to Android Studio project](#add-phonegap-to-android-studio-project)
+
+
+
+***
+
 #Requirements
 
 ##Install PhoneGap
