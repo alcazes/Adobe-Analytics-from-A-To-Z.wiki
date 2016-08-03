@@ -56,6 +56,8 @@ Follow the steps in the [official documentation](https://marketing.adobe.com/res
 ## Download Android SDK and config file
 
 Once app is fully configured, download the android SDK under Manage App Settings.
+![download](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/download.png)
+
 Open the zip file and extract the following files in a folder to reuse later:
 * ADBMobileConfig.json
 * adobeMobileLibrary-4.11.1.jar
@@ -69,6 +71,7 @@ Open the zip file and extract the following files in a folder to reuse later:
 1.] Got to [Adobe Mobile Services github](https://github.com/Adobe-Marketing-Cloud/mobile-services) and download the zip file
 
 2.] Open the zip file downloaded and extract folder Xamarin
+![zip](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/zip.png)
 
 3.]Open Xamarin folder, go to ADBMobile\src\ADBMobile.XamarinAndroidBinding
 
@@ -99,6 +102,7 @@ Replace the existing adobeMobileLibrary-4.x.x.jar by the one that you have downl
 
 8.] In the solution explorer right click on ADBMobile.XamarinAndroidBinding and click on build
 Wait that the new build finish
+![build](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/build.png)
 
 9.] Go to ADBMobile\src\ADBMobile.XamarinAndroidBinding\bin\Debug, you will find the file ADBMobile.XamarinAndroidBinding.dll . Copy this file in the same folder as ADBMobileConfig.json for use in the app.
 
@@ -107,14 +111,19 @@ Wait that the new build finish
 ## Create android app
 
 1.] Open Visual Studio and click on File >> New >> Project
+![project](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/new%20project.png)
 
 2.] Select Templates >> Visual C# >> Android >> Blank App (Android)
+![android](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/android.png)
 
 3.] In Solution Explorer, copy file ADBMobileConfig.json downloaded earlier into the folder Assets
+![config](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/config.png)
 
 4.]In Solution Explorer, click right on References >> Add Reference >> Browse to the location where you put the dll file generated earlier and click on add >> Select the dll and click OK
+![dll](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/dll.png)
 
 5.] You should now see the dll referenced in your References
+![references](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/references.png)
 
 ## Add Adobe Mobile Services code
 
