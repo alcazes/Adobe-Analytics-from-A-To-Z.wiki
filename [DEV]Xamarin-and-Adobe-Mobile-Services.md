@@ -1,5 +1,6 @@
-<a href="#wiki-xam1">Visit the Useful Tips Section</a>
-<a href="#wiki-xam2">Visit the Useful Tips Section2</a>
+[TEST](#xam1)
+
+[Test2](#xam2)
 
 <h1 id="xam1">Xamarin Adobe Mobile Services</h1>
 a
