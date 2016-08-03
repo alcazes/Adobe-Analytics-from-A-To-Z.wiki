@@ -1,4 +1,4 @@
-[TEST](#xam1)
+[TEST](#xamarin-adobe-mobile-services)
 
 [See the latest questions](#latest)
 
