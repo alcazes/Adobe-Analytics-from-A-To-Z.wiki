@@ -19,6 +19,7 @@
     * [Enable lifecycle data](#enable-lifecycle-data)
     * [Add BroadcastReceiver](#add-broadcastreceiver)
     * [Add AdobeMediaCallback and Config.RegisterAdobeDataCallback](#add-adobemediacallback-and-configregisteradobedatacallback)
+    * [Check ADBMobileConfig.json](#check-adbmobileconfigjson)
 
 # Xamarin and ADBMobile plugin
 
@@ -460,3 +461,20 @@ To catch the acquisition link or marketing link data you will need to add a Broa
 
 In SDK 4.11.1 you need to create an AdobeMediaCallback and register it using Config.RegisterAdobeDataCallback.
 See point 2 and 3 of [Adobe Mobile Services](#adobe-mobile-services)
+
+### Check ADBMobileConfig.json
+
+Verify that ADBMobileConfig.json contains the required acquisition settings: 
+````json
+"acquisition": {
+	"server": "c00.adobe.com",
+	"appid": "0652024f-adcd-49f9-9bd7-2552a4565d2f"
+},
+"analytics": {
+	"referrerTimeout": 5,
+````
+
+### Test legacy acquisition link
+
+Please check the [documentation](https://marketing.adobe.com/resources/help/en_US/mobile/android/t_testing_acquisition.html)
+
