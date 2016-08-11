@@ -14,6 +14,11 @@
     * [Create a custom BroadcastReceiver](#create-a-custom-broadcastreceiver)
   * [Update AndroidManifest.xml](#update-androidmanifestxml)
   * [Test your app](#test-your-app)
+  * [Implement Adobe Mobil Services link Acquisition](#implement-adobe-mobile-services-link-acquisition)
+    * [Check prerequisites](#check-prerequisites)
+    * [Enable lifecycle data](#enable-lifecycle-data)
+    * [Add BroadcastReceiver](#add-broadcastreceiver)
+    * [Add AdobeMediaCallback and Config.RegisterAdobeDataCallback](#add-adobemediacallback-and-configregisteradobedatacallback)
 
 # Xamarin and ADBMobile plugin
 
@@ -429,3 +434,29 @@ namespace TestXamarin
 ````
 
 >NOTICE: If you have updated the dll file correctly with the latest SDK, you should see that the latest SDK code version is used : Analytics - Setting base request URL(http://edinburghcc.sc.omtrdc.net/b/ss/ediccacazes.xamarin.app.test/0/JAVA-4.11.1-AN/s)
+
+## Implement Adobe Mobile Services link Acquisition
+
+### Check prerequisites
+
+It is important to understand that it is not possible to use all types of Adobe Mobile Services Link Acquisition depending on the Adobe Mobile Services Android SDK used in the dll.
+
+Please check the minimum SDK requirements : [Adobe Mobile Services Link Acquisition Tracking](#adobe-mobile-services-link-acquisition-tracking)
+
+If you use Xamarin Adobe Mobile Services plugin 4.4.2 then you can only use Legacy Link Acquisition. 
+If you have followed thiss tutorial and updated the SDK to 4.11.1 and generated the new dll then you should be able to use Adobe Mobile Services Marketing Links and all the other types.
+
+### Enable lifecycle data
+
+It is important that you implement lifecycle data tracking: [Add Adobe Mobile Services code](#add-adobe-mobile-services-code)
+
+### Add BroadcastReceiver
+
+To catch the acquisition link or marketing link data you will need to add a BroadCastReceiver: [Add BroadcastReceiver to catch Referrer (Acquisition data)](#add-broadcastreceiver-to-catch-referrer-acquisition-data)
+
+### Add AdobeMediaCallback and Config.RegisterAdobeDataCallback
+
+**If you are not using the default XAMARIN plugin 4.4.2 and you have generated a dll based on my steps then you most likely will need to do these steps.**
+
+In SDK 4.11.1 you need to create an AdobeMediaCallback and register it using Config.RegisterAdobeDataCallback.
+See point 2 and 3 of [Adobe Mobile Services](#adobe-mobile-services)
