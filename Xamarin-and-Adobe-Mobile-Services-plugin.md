@@ -34,13 +34,13 @@ See [documentation](https://marketing.adobe.com/resources/help/en_US/mobile/c_ac
 |4.6 to 4.9|	**Yes**|	**Yes**|	No|
 |4.9 or later|	**Yes**|	**Yes**|	**Yes**|
 
-This means that the XAMARIN ADBMobile plugin 4.4.2 can only use Legacy Link Acquisition if you are using the dll provided on Adobe Mobile Services github.
+This means that the **XAMARIN ADBMobile plugin 4.4.2 can only use Legacy Link Acquisition** if you are using the dll provided on Adobe Mobile Services github.
 
 **Solution:**
 
 Since there aren’t any methods that you need to call to get v3 of acquisition, we think it is possible to use this version of acquisition link in XAMARIN APP, if you update the SDK to the latest one and if you regenerate the dll with this new SDK.
 
->A default referral receiver (com.adobe.mobile.ReferralReceiver) in the Android SDK was added in version 4.5.1 and above of the Adobe Mobile Services see [AndroidManifest.](#update-androidmanifestxml) : 
+>A default referral receiver (com.adobe.mobile.ReferralReceiver) in the Android SDK was added in version 4.5.1 and above of the Adobe Mobile Services see [AndroidManifest.](#update-androidmanifestxml)
 
 # Install Xamarin
 
@@ -56,6 +56,7 @@ Follow the steps in the [official documentation](https://marketing.adobe.com/res
 ## Download Android SDK and config file
 
 Once app is fully configured, download the android SDK under Manage App Settings.
+
 ![download](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/download.png)
 
 Open the zip file and extract the following files in a folder to reuse later:
@@ -71,6 +72,7 @@ Open the zip file and extract the following files in a folder to reuse later:
 1.] Got to [Adobe Mobile Services github](https://github.com/Adobe-Marketing-Cloud/mobile-services) and download the zip file
 
 2.] Open the zip file downloaded and extract folder Xamarin
+
 ![zip](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/zip.png)
 
 3.]Open Xamarin folder, go to ADBMobile\src\ADBMobile.XamarinAndroidBinding
@@ -102,43 +104,96 @@ Replace the existing adobeMobileLibrary-4.x.x.jar by the one that you have downl
 
 8.] In the solution explorer right click on ADBMobile.XamarinAndroidBinding and click on build
 Wait that the new build finish
+
 ![build](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/build.png)
 
 9.] Go to ADBMobile\src\ADBMobile.XamarinAndroidBinding\bin\Debug, you will find the file ADBMobile.XamarinAndroidBinding.dll . Copy this file in the same folder as ADBMobileConfig.json for use in the app.
+
+> NOTE: Once the dll is generated for ANDROID BINDING, you should have access to all content of the ADOBE MOBILE SERVICES SDK. IF any of the method that is supposed to be in SDK 4.11.1 is missing, make sure that you referenced the SDK 4.11.1 correctly and rebuild the dll. It means that for the ANDROID BINDING it is not necessary to create specific definition.
 
 # Create your Xamarin app
 
 ## Create android app
 
 1.] Open Visual Studio and click on File >> New >> Project
+
 ![project](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/new%20project.png)
 
 2.] Select Templates >> Visual C# >> Android >> Blank App (Android)
+
 ![android](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/android.png)
 
 3.] In Solution Explorer, copy file ADBMobileConfig.json downloaded earlier into the folder Assets
+
 ![config](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/config.png)
 
 4.]In Solution Explorer, click right on References >> Add Reference >> Browse to the location where you put the dll file generated earlier and click on add >> Select the dll and click OK
+
 ![dll](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/dll.png)
 
 5.] You should now see the dll referenced in your References
+
 ![references](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/references.png)
 
 ## Add Adobe Mobile Services code
 
 1.] Open File MainActivity.cs
 
-2.] Add the following code in OnCreate
+2.] Android SDK 4.11.1 require that you define an AdobeMediaCallback to capture the different events sent (especially for link acquisition). Place the following code just under your namespace:
+
+```` c#
+namespace TestXamarin
+{
+	//To capture Adobe Event Data
+	class AdobeMediaCallback : Java.Lang.Object, Config.IAdobeDataCallback
+	{
+		//Adobe Analytics variables to use in AdobeMediaCallback
+		private IDictionary<string, Java.Lang.Object> lifecycleData = null;
+		private IDictionary<string, Java.Lang.Object> acquisitionData = null;
+		
+		public void Call(Config.MobileDataEvent p0, IDictionary<string, Java.Lang.Object> p1)
+		{
+			//Custom logs: can be removed
+			string tag = "ADBMobile";
+			Android.Util.Log.Info(tag, "Alexis : Referrer Received!!! Event : " + p0);
+			
+			//Code to keep
+			string adobeEventTag = "ADOBE_CALLBACK_EVENT";
+			adobeEventTag = p0.ToString();
+			switch (adobeEventTag) {
+				case "MOBILE_EVENT_LIFECYCLE":
+					Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0); //Custom log can be removed
+					/* this event will fire when the Adobe sdk finishes processing lifecycle information */
+					lifecycleData = p1;
+					break;
+				case "MOBILE_EVENT_ACQUISITION_INSTALL":
+					Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0); //Custom log can be removed
+					/* this event will fire on the first launch of the application after install when installed via an Adobe acquisition link */
+					acquisitionData = p1;
+					break;
+				case "MOBILE_EVENT_ACQUISITION_LAUNCH":
+					Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0); //Custom log can be removed
+					/* this event will fire on the subsequent launches after the application was installed via an Adobe acquisition link */
+					acquisitionData = p1;
+				break;
+			}
+		}
+	}
+[...]
+}
+````
+
+3.] Add the following code in OnCreate
 ````c#
 //Adobe Mobile Services Start
-Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
 Config.SetContext(Application.Context); //Start lifecycle tracking
-Analytics.TrackState("XAMARIN MAIN",null); //
+Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
+Config.RegisterAdobeDataCallback(new AdobeMediaCallback()); // Register an adobe data callback: i.e. to catch lifecycle data
+Analytics.TrackState("XAMARIN MAIN",null); //Default trackState (can be defined in other places like OnResume)
 //Adobe Mobile Services End
 ````
 
-3.] Add OnResume
+4.] Add OnResume
 
 ````c#
 protected override void OnResume()
@@ -149,7 +204,7 @@ protected override void OnResume()
 }
 ````
 
-4.] Add OnPause
+5.] Add OnPause
 
 ````c#
 protected override void OnPause()
@@ -161,9 +216,9 @@ protected override void OnPause()
 }
 ````
 
-5.] Add using Com.Adobe.Mobile;
+6.] Add using Com.Adobe.Mobile;
 
-6.] Final code
+7.] Final code
 ````c#
 using System;
 using Android.App;
@@ -171,12 +226,48 @@ using Android.Content;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using System.Collections.Generic;
 using Android.OS;
 using Com.Adobe.Mobile;
 
 namespace TestXamarin
 {
-    [Activity(Label = "TestXamarin", MainLauncher = true, Icon = "@drawable/icon")]
+
+    
+    //To capture Adobe Event Data
+    class AdobeMediaCallback : Java.Lang.Object, Config.IAdobeDataCallback
+    {
+        //Adobe Analytics variables to use in AdobeMediaCallback
+        private IDictionary<string, Java.Lang.Object> lifecycleData = null;
+        private IDictionary<string, Java.Lang.Object> acquisitionData = null;
+
+        public void Call(Config.MobileDataEvent p0, IDictionary<string, Java.Lang.Object> p1)
+        {
+            string tag = "ADBMobile";
+            Android.Util.Log.Info(tag, "Alexis : Referrer Received!!! Event : " + p0);
+            string adobeEventTag = "ADOBE_CALLBACK_EVENT";
+            adobeEventTag = p0.ToString();
+            switch (adobeEventTag) {
+			    case "MOBILE_EVENT_LIFECYCLE":
+                    Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0);
+                    /* this event will fire when the Adobe sdk finishes processing lifecycle information */
+                    lifecycleData = p1;
+                    break;
+			    case "MOBILE_EVENT_ACQUISITION_INSTALL":
+                    Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0);
+                    /* this event will fire on the first launch of the application after install when installed via an Adobe acquisition link */
+                    acquisitionData = p1;
+                    break;
+				case "MOBILE_EVENT_ACQUISITION_LAUNCH":
+                    Android.Util.Log.Info(tag, "Alexis : Event CallBack received: " + p0);
+                    /* this event will fire on the subsequent launches after the application was installed via an Adobe acquisition link */
+                    acquisitionData = p1;
+                break;
+            }
+        }
+    }
+
+[Activity(Label = "TestXamarin", MainLauncher = true, Icon = "@drawable/icon")]
     public class MainActivity : Activity
     {
         int count = 1;
@@ -185,8 +276,9 @@ namespace TestXamarin
         {
             base.OnCreate(bundle);
             //Adobe Mobile Services Start
-            Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
             Config.SetContext(Application.Context); //Start lifecycle tracking
+            Config.DebugLogging = (Java.Lang.Boolean)true; //Set ADB debug
+            Config.RegisterAdobeDataCallback(new AdobeMediaCallback());
             Analytics.TrackState("XAMARIN MAIN",null);
             //Adobe Mobile Services End
 
