@@ -20,6 +20,7 @@
     * [Add BroadcastReceiver](#add-broadcastreceiver)
     * [Add AdobeMediaCallback and Config.RegisterAdobeDataCallback](#add-adobemediacallback-and-configregisteradobedatacallback)
     * [Check ADBMobileConfig.json](#check-adbmobileconfigjson)
+    * [Test legacy acquisition link](#test-legacy-acquisition-link)
 
 # Xamarin and ADBMobile plugin
 
@@ -476,13 +477,17 @@ Verify that ADBMobileConfig.json contains the required acquisition settings:
 
 ### Test legacy acquisition link
 
+> For testing make sure to change referrerTimeout to 60 in ADBMobileConfig.json to allow you enough time to send the broadcast
+
 Please check the [documentation](https://marketing.adobe.com/resources/help/en_US/mobile/android/t_testing_acquisition.html)
 
 1.] Open Android Adb Command Prompt
 
 2.] Type in adb shell
 
-3.] Send a broadcast
+3.] In Visual Studio press on play to install the app. Make sure to install the app before doing this.
+
+4.] As soon as the app opens send a broadcast
 
 * If you are using the default com.adobe.mobile.ReferralReceiver use the following command
 ````
@@ -493,13 +498,26 @@ In my case I would input:
 am broadcast -a com.android.vending.INSTALL_REFERRER -n TestXamarin.TestXamarin/com.adobe.mobile.ReferralReceiver --es "referrer" "utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue"
 ````
 
+* If you are using a custom BroadcastReceiver us the following command
+````
+am broadcast -a com.android.vending.INSTALL_REFERRER -n [Xamarin project path]/[Cutom BroadCast receiver] --es "referrer" "utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue"
+````
+
+In my case I will have:
+````
+am broadcast -a com.android.vending.INSTALL_REFERRER -n TestXamarin.TestXamarin/md584502af42de6d7a3ec93f4e51b223d0c.ReferralReceiverTest --es "referrer" "utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue"
+````
+
+You can find the location of the custom Broadcastreceiver in the AndroidManifest in this location: C:\Users\YOUR USERNAME\Documents\Visual Studio 2015\Projects\Project Name\Project Name\obj\Debug\android\AndroidManifest.xml . For me it is C:\Users\acazes\Documents\Visual Studio 2015\Projects\TestXamarin\TestXamarin\obj\Debug\android
+
+
 > Make sure to update all details about utm_source etc...
 
-4.] You should see the following in the command prompt
+5.] You should see the following in the command prompt
 
 ![adbshell](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/adbShell.png)
 
-5.] For SDK 4.11.1 you should see the following in the logs
+6.] For SDK 4.11.1 you should see the following in the logs
 
 ````
 08-11 08:13:48.441 D/ADBMobile( 2254): ADBMobile Debug : Analytics - Received referrer information(utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue)
