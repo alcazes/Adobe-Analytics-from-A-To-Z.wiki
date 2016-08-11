@@ -478,3 +478,34 @@ Verify that ADBMobileConfig.json contains the required acquisition settings:
 
 Please check the [documentation](https://marketing.adobe.com/resources/help/en_US/mobile/android/t_testing_acquisition.html)
 
+1.] Open Android Adb Command Prompt
+
+2.] Type in adb shell
+
+3.] Send a broadcast
+
+* If you are using the default com.adobe.mobile.ReferralReceiver use the following command
+````
+am broadcast -a com.android.vending.INSTALL_REFERRER -n [XAMARIN PROJECT PATH]/com.adobe.mobile.ReferralReceiver --es "referrer" "utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue"
+````
+In my case I would input:
+````
+am broadcast -a com.android.vending.INSTALL_REFERRER -n TestXamarin.TestXamarin/com.adobe.mobile.ReferralReceiver --es "referrer" "utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue"
+````
+
+> Make sure to update all details about utm_source etc...
+
+4.] You should see the following in the command prompt
+
+![adbshell](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/xamarin/adbShell.png)
+
+5.] For SDK 4.11.1 you should see the following in the logs
+
+````
+08-11 08:13:48.441 D/ADBMobile( 2254): ADBMobile Debug : Analytics - Received referrer information(utm_source=testSource&utm_medium=testMedium&utm_term=testTerm&utm_content=testContent&utm_campaign=testCampaign&trackingcode=trackingvalue)
+08-11 08:13:48.451 I/ADBMobile( 2254): Alexis : Referrer Received!!! Event : MOBILE_EVENT_ACQUISITION_INSTALL
+08-11 08:13:48.451 I/ADBMobile( 2254): Alexis : Event CallBack received: MOBILE_EVENT_ACQUISITION_INSTALL
+08-11 08:13:53.656 D/ADBMobile( 2254): ADBMobile Debug : Analytics - Request Sent(ndh=1&ts=1470896027&ce=UTF-8&pev2=ADBINTERNAL%3ALifecycle&c.&a.&RunMode=Application&HourOfDay=8&Resolution=1080x1920&MonthlyEngUserEvent=MonthlyEngUserEvent&InstallEvent=InstallEvent&referrer.&campaign.&name=testCampaign&trackingcode=trackingvalue&medium=testMedium&source=testSource&content=testContent&term=testTerm&.campaign&.referrer&DailyEngUserEvent=DailyEngUserEvent&InstallDate=8%2F11%2F2016&AppID=TestXamarin%201.0%20%281%29&OSVersion=Android%205.0.1&Launches=1&DeviceName=GT-I9505&DayOfWeek=5&LaunchEvent=LaunchEvent&internalaction=Lifecycle&.a&.c&t=00%2F00%2F0000%2000%3A00%3A00%200%20-120&pe=lnk_o&pageName=TestXamarin%201.0%20%281%29&aid=2BD60BCA0530A949-40000302E000C91A)
+````
+
+> Note: acquisition data will be present in the Adobe Analytics image request between c. a. referrer. campaign. .campaign .referrer .a .c
