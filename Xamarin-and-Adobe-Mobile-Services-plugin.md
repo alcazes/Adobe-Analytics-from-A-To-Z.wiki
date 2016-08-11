@@ -11,6 +11,7 @@
   * [Add Adobe Mobile Services code](#add-adobe-mobile-services-code)
   * [Add BroadcastReceiver to catch Referrer (Acquisition data)](#add-broadcastreceiver-to-catch-referrer-acquisition-data)
     * [Default com.adobe.mobile.ReferralReceiver in SDK 4.5.1 and above](#default-comadobemobilereferralreceiver-in-sdk-451-and-above)
+    * [Create a custom BroadcastReceiver](#create-a-custom-broadcastreceiver)
   * [Update AndroidManifest.xml](#update-androidmanifestxml)
   * [Test your app](#test-your-app)
 
@@ -370,6 +371,8 @@ namespace TestXamarin
 
 ````
 
+> Note: If you add a custom BroadcastReceiver, you do not need to add it to add it to AndroidManifest.xml manually. Xamarin will do it for you. You can check that it has been added by going to C:\Users\YOUR USERNAME\Documents\Visual Studio 2015\Projects\Project Name\Project Name\obj\Debug\android\AndroidManifest.xml . For me it is C:\Users\acazes\Documents\Visual Studio 2015\Projects\TestXamarin\TestXamarin\obj\Debug\android
+
 ## Update AndroidManifest.xml
 
 1.] Open AndroidManifest.xml
@@ -379,6 +382,7 @@ namespace TestXamarin
 ````xml
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<!--Only if you have decided to use Adobe Mobile Services BroadCast Receiver-->
 <receiver android:name="com.adobe.mobile.ReferralReceiver" android:exported="true">
 	<intent-filter>
 		<action android:name="com.android.vending.INSTALL_REFERRER" />
