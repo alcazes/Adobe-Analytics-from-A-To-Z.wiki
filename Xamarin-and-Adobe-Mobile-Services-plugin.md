@@ -9,6 +9,8 @@
 * [Create your Xamarin app](#create-your-xamarin-app)
   * [Create android app](#create-android-app)
   * [Add Adobe Mobile Services code](#add-adobe-mobile-services-code)
+  * [Add BroadcastReceiver to catch Referrer (Acquisition data)](#add-broadcastreceiver-to-catch-referrer-acquisition-data)
+    * [Default com.adobe.mobile.ReferralReceiver in SDK 4.5.1 and above](#default-comadobemobilereferralreceiver-in-sdk-451-and-above)
   * [Update AndroidManifest.xml](#update-androidmanifestxml)
   * [Test your app](#test-your-app)
 
@@ -309,6 +311,64 @@ namespace TestXamarin
     }
 }
 ````
+## Add BroadcastReceiver to catch Referrer (Acquisition data)
+
+### Default com.adobe.mobile.ReferralReceiver in SDK 4.5.1 and above
+
+A default referral receiver (com.adobe.mobile.ReferralReceiver) in the Android SDK was added in version 4.5.1 and above of the Adobe Mobile Services. Therefore it is possible to simply use it by referencing it in AndroidManifest.xml .
+
+**AndroidManifest.xml**
+
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="TestXamarin.TestXamarin" android:versionCode="1" android:versionName="1.0">
+	<uses-sdk android:minSdkVersion="16" />
+	<application android:label="TestXamarin">
+	<receiver android:name="com.adobe.mobile.ReferralReceiver" android:exported="true">
+			<intent-filter>
+				<action android:name="com.android.vending.INSTALL_REFERRER" />
+			</intent-filter>
+		</receiver>
+	</application>
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+</manifest>
+````
+
+### Create a custom BroadcastReceiver
+
+It is possible that you will need to create a custom BroadcastReceiver if you need to send non-adobe code when a referrer is received. 
+
+1.] Create the file ReferralReceiver.cs
+
+2.] Put the following code
+
+````c#
+using System;
+using Android.App;
+using Android.Content;
+using Com.Adobe.Mobile;
+
+namespace TestXamarin
+{
+
+	[BroadcastReceiver]
+	[IntentFilter(new[] { "com.android.vending.INSTALL_REFERRER" })]
+	public class ReferralReceiverTest  : BroadcastReceiver
+	{
+
+		public override void OnReceive(Context context, Intent intent)
+		{
+			//Custom log can be removed
+			string tag = "ADBMobile";
+			Android.Util.Log.Info(tag, "Alexis : Custom BroadcastReceiver :  Referrer Received!!!");
+			//Adobe Mobile Services process referrer
+			Analytics.ProcessReferrer(context, intent);
+		}
+	}
+}
+
+````
 
 ## Update AndroidManifest.xml
 
@@ -364,4 +424,4 @@ namespace TestXamarin
 
 ````
 
->NOTICE: If you have update the dll file correctly with the latest SDK, you should see that the latest SDK code version is used : Analytics - Setting base request URL(http://edinburghcc.sc.omtrdc.net/b/ss/ediccacazes.xamarin.app.test/0/JAVA-4.11.1-AN/s)
+>NOTICE: If you have updated the dll file correctly with the latest SDK, you should see that the latest SDK code version is used : Analytics - Setting base request URL(http://edinburghcc.sc.omtrdc.net/b/ss/ediccacazes.xamarin.app.test/0/JAVA-4.11.1-AN/s)
