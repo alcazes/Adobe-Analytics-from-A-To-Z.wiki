@@ -21,6 +21,7 @@
     * [Add AdobeMediaCallback and Config.RegisterAdobeDataCallback](#add-adobemediacallback-and-configregisteradobedatacallback)
     * [Check ADBMobileConfig.json](#check-adbmobileconfigjson)
     * [Test legacy acquisition link](#test-legacy-acquisition-link)
+    * [Test Marketing Link](#test-marketing-link)
 
 # Xamarin and ADBMobile plugin
 
@@ -527,3 +528,9 @@ You can find the location of the custom Broadcastreceiver in the AndroidManifest
 ````
 
 > Note: acquisition data will be present in the Adobe Analytics image request between c. a. referrer. campaign. .campaign .referrer .a .c
+
+### Test Marketing Link
+
+1.]Follow the steps in this [documentation](https://marketing.adobe.com/resources/help/en_US/mobile/android/t_testing-marketing-link-acquisition.html)
+
+>IN PROGRESS
