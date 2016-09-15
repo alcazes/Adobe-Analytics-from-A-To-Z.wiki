@@ -18,9 +18,11 @@ testArray.0
 ````
 
 Example of rule: 
+
 ![Example1](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/DTM/Data%20Element/Array/example1.png)
 
 Outcome in browser console:
+
 ![Example1 outcome](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/DTM/Data%20Element/Array/example1%20outcome.png)
 
 # Complex JSON object containing Arrays
@@ -49,9 +51,11 @@ digitalData.user.0.profile.0.profileInfo.userName
 ````
 
 Example of rule: 
+
 ![Example2](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/DTM/Data%20Element/Array/example2.png)
 
 Outcome in browser console:
+
 ![Example2 outcome](https://github.com/alcazes/Adobe-Analytics-from-A-To-Z/blob/master/wiki/images/DTM/Data%20Element/Array/example2%20outcome.png)
  
 
