@@ -1,3 +1,5 @@
+> **October 2016 MR : Xamarin, Unity, and PhoneGap plugins are updated to work with iOS and Android SDKs version 4.14.** 
+
 > There is another method to add Adobe Mobile Services but it is not documented here for the moment, maybe in near future
 
 
