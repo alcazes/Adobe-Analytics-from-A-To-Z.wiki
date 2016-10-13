@@ -1,3 +1,5 @@
+> October 2016 MR: Xamarin, Unity, and PhoneGap plugins are updated to work with iOS and Android SDKs version 4.14. 
+
 > **IMPORTANT**: The solution provided below has been developed by Alexis Cazes and is not be supported by Adobe ClientCare and Adobe Engineering **as it has not gone through proper validation and testing**. This tutorial for Android has been put together to help take advantage of the Latest Adobe Mobile SDK for Android (i.e: Marketing Links).
 No issues were faced while I was testing this version of the updated plugin for ANDROID
 
