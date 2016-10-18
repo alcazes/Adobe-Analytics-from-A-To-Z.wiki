@@ -1,5 +1,7 @@
 When you run a real-time API you might need to extract the real-time data for the past X minutes only displayed by blocks of X minutes.
 
+Realtime reports support [Relative dates](http://php.net/manual/en/datetime.formats.relative.php)
+
 To do so you need to use the following: 
 
 * "dateGranularity":"minute:1"
