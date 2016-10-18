@@ -33,8 +33,8 @@ Lets say that I set up a real-time report in Adobe Analytics using elements page
 				]
 			}
 
-		}],
-		"elements": [{
+		},{
+		
 				"id": "page",
 				"classification": "testClassification",
 				"search": {
