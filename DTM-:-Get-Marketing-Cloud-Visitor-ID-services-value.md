@@ -13,7 +13,7 @@ There is 3 methods to retrieve the mid value set by the Adobe Marketing Cloud Se
 * Data Element code:
 ````javascript
 var mcID = _satellite.getVar("AMCV Data element Cookie");
-mcID =(mcID.match(/MCMID%7C(d+)/)[1]);
+mcID =(mcID.match(/MCMID%7C(\d+)/)[1]);
 return mcID;
 ````
 
@@ -23,8 +23,8 @@ return mcID;
 
 * Code:
 ````javascript	
-var mcID = _satellite.getToolsByType('sc')[0].getS().Util.cookieRead("AMCV69AA402551915FB10A490D4D@AdobeOrg");
-mcID =(mcID.match(/MCMID|(d+)/)[1]);
+var mcID = _satellite.getToolsByType('sc')[0].getS().Util.cookieRead("AMCV_69AA402551915FB10A490D4D@AdobeOrg");
+mcID =(mcID.match(/MCMID\|(\d+)/)[1]);
 return mcID;
 ````
  
